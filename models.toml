@@ -1,0 +1,88 @@
+# A model appears in the app only if its provider's key is in secrets.toml.
+# To add a model, copy a [[models]] block. To add a provider (any
+# OpenAI-compatible API), copy a [providers.x] block and add its key to secrets.
+
+# Preferred model for describing images to text-only models
+vision_helper = "gemini-3.5-flash-lite"
+
+[providers.google]
+label = "Google"
+key_name = "GEMINI_API_KEY"
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
+color = "#2457a6"
+max_reply = 4096          # default reply length (tokens)
+max_file_chars = 30000    # per message, longer files are cut
+
+[providers.groq]
+label = "Groq"
+key_name = "GROQ_API_KEY"
+base_url = "https://api.groq.com/openai/v1"
+color = "#a4501b"
+max_reply = 1024          # the free plan has a low tokens-per-minute limit
+max_file_chars = 10000
+
+[providers.huggingface]
+label = "Hugging Face"
+key_name = "HF_TOKEN"
+base_url = "https://router.huggingface.co/v1"
+color = "#7a6200"
+max_reply = 2048
+max_file_chars = 30000
+
+# ---- Google Gemini (free tier) ----
+[[models]]
+name = "Gemini 3.8 Flash"
+id = "gemini-3.8-flash"
+provider = "google"
+vision = true
+
+[[models]]
+name = "Gemini 3.5 Flash-Lite"
+id = "gemini-3.5-flash-lite"
+provider = "google"
+vision = true
+
+# ---- Groq (free plan) ----
+[[models]]
+name = "Qwen 3.8 27B"
+id = "qwen/qwen3.8-27b"
+provider = "groq"
+vision = true
+extra = { reasoning_format = "hidden" }   # keeps <think> text out of replies
+
+[[models]]
+name = "GPT-OSS 120B"
+id = "openai/gpt-oss-120b"
+provider = "groq"
+vision = false
+
+[[models]]
+name = "GPT-OSS 20B"
+id = "openai/gpt-oss-20b"
+provider = "groq"
+vision = false
+
+# ---- Hugging Face (needs paid credits) ----
+[[models]]
+name = "Qwen4 35B"
+id = "Qwen/Qwen4-35B-A3B"
+provider = "huggingface"
+vision = true
+
+[[models]]
+name = "Gemma 4 31B"
+id = "google/gemma-4-31B-it"
+provider = "huggingface"
+vision = true
+
+[[models]]
+name = "Llama 3.3 70B"
+id = "meta-llama/Llama-3.3-70B-Instruct"
+provider = "huggingface"
+vision = false
+
+[[models]]
+name = "DeepSeek V4.1 Flash"
+id = "deepseek-ai/DeepSeek-V4.1-Flash"
+provider = "huggingface"
+vision = true
